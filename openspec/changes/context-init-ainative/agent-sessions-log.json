@@ -18,5 +18,18 @@
     "status": "success",
     "condition": null,
     "reason": "All stages completed. Project contexts generated for pr-publisher (GitHub/gh) and archivist agents."
+  },
+  {
+    "session_id": "ses_0ec021244ffeszw1PkzPTVj1JH",
+    "stage": "2026-06-29 17:27:29 - chore(pr): open pull request for context-init-ainative",
+    "session_title": "2026-06-29 17:27:29 - chore(pr): open pull request for context-init-ainative",
+    "agent_name": "pr-publisher",
+    "init_timestamp": "2026-06-29T15:27:16.466Z",
+    "end_timestamp": "2026-06-29T15:29:26.279Z",
+    "iteration_count": 1,
+    "finish_reason": "stop",
+    "status": "failure",
+    "condition": "pr_creation_failed",
+    "reason": "gh CLI is not authenticated to GitHub; no GH_TOKEN or GITHUB_TOKEN env var is available, and no prior gh auth login has been performed."
   }
 ]
