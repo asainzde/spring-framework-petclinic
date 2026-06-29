@@ -52,5 +52,59 @@
     },
     "tool_call_count": 34,
     "message_count": 17
+  },
+  {
+    "schema_version": 2,
+    "session": {
+      "id": "ses_0ec0bd9d7ffeSXoM2QOfZX6GmQ",
+      "parent_id": "ses_0ec0fc880ffexJao5UBUQJ2BeW"
+    },
+    "stage": "Generate archivist agent context (@context-generator/agents-context subagent)",
+    "session_title": "Generate archivist agent context (@context-generator/agents-context subagent)",
+    "agent_name": "context-generator/agents-context",
+    "init_timestamp": "2026-06-29T15:16:35.533Z",
+    "end_timestamp": "2026-06-29T15:18:11.049Z",
+    "iteration_count": 1,
+    "finish_reason": "stop",
+    "status": "success",
+    "condition": null,
+    "reason": "The archivist project context was generated and staged with comprehensive project-specific information including available schemas, active changes, spec sync rules, and archive conventions for the spring-framework-petclinic project.",
+    "model": "opencode/deepseek-v4-flash-free",
+    "tokens": {
+      "input": 23198,
+      "output": 5617,
+      "reasoning": 1631,
+      "cache": {
+        "read": 469120,
+        "write": 0
+      }
+    },
+    "cost": 0,
+    "cumulative_per_session": {
+      "tokens": {
+        "input": 23198,
+        "output": 5617,
+        "reasoning": 1631,
+        "cache": {
+          "read": 469120,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    "cumulative_total": {
+      "tokens": {
+        "input": 46246,
+        "output": 9468,
+        "reasoning": 3821,
+        "cache": {
+          "read": 760064,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    "tool_call_count": 41,
+    "message_count": 25
   }
 ]

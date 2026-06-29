@@ -1070,13 +1070,74 @@ Tengo la plantilla. Ahora invoco los sub-agentes para generar sus contextos. Com
 
 #### Tool: task
 
-_Status: running_
-
 ```json
 {
   "description": "Generate pr-publisher agent context",
   "subagent_type": "context-generator/agents-context",
   "prompt": "Execute the context-generation subagent for the following agent.\n\n**Agent**: pr-publisher\n**Change name**: context-init-ainative\n\nThe project is located at /home/alex/spring-framework-petclinic-main and uses GitHub as its version control platform.\n\nGenerate the project context for the pr-publisher agent. Read the existing project documentation in .ai-native-config/agents-config/pr-publisher/project-context.md and any other relevant project files to understand the project's setup.\n\nWhen done, output:\n- STEP_STATUS: success or failure\n- STEP_CONDITION: if failure, describe the condition\n- STEP_REASON: brief explanation"
+}
+```
+
+```
+<task id="ses_0ec0d1059ffePbwT5m1O1pzHKn" state="completed">
+<task_result>
+All steps completed successfully. Here's the summary:
+
+---
+
+## Context Generation Result
+
+| Step | Status |
+|------|--------|
+| **Step 1** — Validate agent `pr-publisher` | ✅ Found |
+| **Step 2** — Read `process_payload.json` | ✅ Platform: **GitHub** |
+| **Step 3** — Gather agent docs & project docs | ✅ Agent definition, setup-instructions, README |
+| **Step 4** — Analyze specs | ✅ Identified mismatch: existing context had GitLab/`glab`, user specified GitHub |
+| **Step 5** — Generate `project-context.md` | ✅ Written with GitHub/`gh` CLI commands |
+| **Step 6** — Stage resources | ✅ `.ai-native-config/` staged |
+
+**Context file generated**: `.ai-native-config/agents-config/pr-publisher/project-context.md`
+
+**Key changes from the previous version:**
+- Platform changed from **GitLab** (`glab`) → **GitHub** (`gh`)
+- `pr_check_command` updated to: `gh pr list --head "{head}" --state open --json url --jq '.[].url'`
+- `pr_create_command` updated to: `gh pr create --base "{base}" --head "{head}" --title "{title}" --body "{body}"`
+- Added repository info: `spring-petclinic/spring-framework-petclinic`
+
+```
+STEP_STATUS: success
+```
+</task_result>
+</task>
+```
+
+_(Step finished: tool-calls)_
+
+---
+
+### 19. Assistant — 2026-06-29T15:16:32.101Z
+
+_(Step started)_
+
+#### Reasoning
+
+```
+El agente pr-publisher se generó exitosamente. Ahora invoco el agente archivist.
+```
+
+✅ **pr-publisher** — Contexto generado exitosamente con GitHub.
+
+Ahora invoco al agente **archivist**:
+
+#### Tool: task
+
+_Status: running_
+
+```json
+{
+  "description": "Generate archivist agent context",
+  "subagent_type": "context-generator/agents-context",
+  "prompt": "Execute the context-generation subagent for the following agent.\n\n**Agent**: archivist\n**Change name**: context-init-ainative\n\nThe project is located at /home/alex/spring-framework-petclinic-main and uses GitHub as its version control platform.\n\nGenerate the project context for the archivist agent. Read the existing project documentation in .ai-native-config/agents-config/archivist/project-context.md and any other relevant project files to understand the project's setup.\n\nWhen done, output:\n- STEP_STATUS: success or failure\n- STEP_CONDITION: if failure, describe the condition\n- STEP_REASON: brief explanation"
 }
 ```
 
