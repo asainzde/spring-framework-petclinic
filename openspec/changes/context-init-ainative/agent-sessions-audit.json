@@ -1,0 +1,56 @@
+[
+  {
+    "schema_version": 2,
+    "session": {
+      "id": "ses_0ec0d1059ffePbwT5m1O1pzHKn",
+      "parent_id": "ses_0ec0fc880ffexJao5UBUQJ2BeW"
+    },
+    "stage": "Generate pr-publisher agent context (@context-generator/agents-context subagent)",
+    "session_title": "Generate pr-publisher agent context (@context-generator/agents-context subagent)",
+    "agent_name": "context-generator/agents-context",
+    "init_timestamp": "2026-06-29T15:15:16.017Z",
+    "end_timestamp": "2026-06-29T15:16:31.999Z",
+    "iteration_count": 1,
+    "finish_reason": "stop",
+    "status": "success",
+    "condition": null,
+    "reason": null,
+    "model": "opencode/deepseek-v4-flash-free",
+    "tokens": {
+      "input": 23048,
+      "output": 3851,
+      "reasoning": 2190,
+      "cache": {
+        "read": 290944,
+        "write": 0
+      }
+    },
+    "cost": 0,
+    "cumulative_per_session": {
+      "tokens": {
+        "input": 23048,
+        "output": 3851,
+        "reasoning": 2190,
+        "cache": {
+          "read": 290944,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    "cumulative_total": {
+      "tokens": {
+        "input": 23048,
+        "output": 3851,
+        "reasoning": 2190,
+        "cache": {
+          "read": 290944,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    "tool_call_count": 34,
+    "message_count": 17
+  }
+]
