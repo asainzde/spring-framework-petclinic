@@ -106,5 +106,59 @@
     },
     "tool_call_count": 41,
     "message_count": 25
+  },
+  {
+    "schema_version": 2,
+    "session": {
+      "id": "ses_0ec0fc880ffexJao5UBUQJ2BeW",
+      "parent_id": null
+    },
+    "stage": "Iniciar proceso",
+    "session_title": "Iniciar proceso",
+    "agent_name": "orchestrators/context-init-ainative",
+    "init_timestamp": "2026-06-29T15:12:17.824Z",
+    "end_timestamp": "2026-06-29T15:19:00.152Z",
+    "iteration_count": 1,
+    "finish_reason": "stop",
+    "status": "success",
+    "condition": null,
+    "reason": "All stages completed. Project contexts generated for pr-publisher (GitHub/gh) and archivist agents.",
+    "model": "opencode/deepseek-v4-flash-free",
+    "tokens": {
+      "input": 28378,
+      "output": 5349,
+      "reasoning": 2381,
+      "cache": {
+        "read": 791296,
+        "write": 0
+      }
+    },
+    "cost": 0,
+    "cumulative_per_session": {
+      "tokens": {
+        "input": 28378,
+        "output": 5349,
+        "reasoning": 2381,
+        "cache": {
+          "read": 791296,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    "cumulative_total": {
+      "tokens": {
+        "input": 74624,
+        "output": 14817,
+        "reasoning": 6202,
+        "cache": {
+          "read": 1551360,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    "tool_call_count": 35,
+    "message_count": 32
   }
 ]

@@ -1,0 +1,22 @@
+[
+  {
+    "workflow": "{env:AINATIVE_FRAMEWORK_DIR}/config/workflows/context-init-ainative/workflow.yaml",
+    "global_parameters": {
+      "change_name": "context-init-ainative",
+      "description": "Initial setup of version control platform context for GitHub operations"
+    }
+  },
+  {
+    "session_id": "ses_0ec0fc880ffexJao5UBUQJ2BeW",
+    "stage": "Iniciar proceso",
+    "session_title": "Iniciar proceso",
+    "agent_name": "orchestrators/context-init-ainative",
+    "init_timestamp": "2026-06-29T15:12:17.824Z",
+    "end_timestamp": "2026-06-29T15:19:00.152Z",
+    "iteration_count": 1,
+    "finish_reason": "stop",
+    "status": "success",
+    "condition": null,
+    "reason": "All stages completed. Project contexts generated for pr-publisher (GitHub/gh) and archivist agents."
+  }
+]
