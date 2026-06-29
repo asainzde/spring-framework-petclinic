@@ -1,0 +1,65 @@
+# Project-specific validation workflow config.
+# Read by validation/orchestrator at startup.
+# This file is fully self-describing — the agent reads it and follows its instructions.
+#
+# The validation/orchestrator invokes validation/validator for each step sequentially,
+# manages regression re-run passes after fixes, and produces the final report.
+#
+# ─────────────────────────────────────────────────────────────────────────────
+# HOW TO CONFIGURE FOR YOUR PROJECT
+# ─────────────────────────────────────────────────────────────────────────────
+# 1. Replace the example steps below with your project's actual validation steps.
+# 2. For each step, create:
+#      - Validation script:  .ai-native-config/agents-config/validation/validator/<step-id>/validate.sh
+#      - Validator context:  .ai-native-config/agents-config/validation/validator/<step-id>/project-context.md
+#      - Fixer context:      .ai-native-config/agents-config/validation/fixer/<step-id>/project-context.md
+# 3. Adjust max_step_retries and max_cycle_reruns to match your project's needs.
+# 4. Mark steps as optional: true if they should only run when the user confirms.
+# ─────────────────────────────────────────────────────────────────────────────
+
+process_loop:
+  description: >
+    Invoke the stage agent once per step, in order. Each invocation is independent (stateless).
+    The stage agent handles its own internal retry logic and emits STEP_STATUS: success with
+    STEP_CONDITION: clean (completed with no corrective action), fixed (completed only after
+    corrective action was applied), or max_retries_exceeded (fix budget exhausted — step did not pass).
+    On fixed: stop the current pass, increment cycle_n, and rerun all steps except the one
+    that just emitted fixed (regression check). On max_retries_exceeded: stop the current pass immediately
+    and emit STEP_STATUS: success / STEP_CONDITION: partial — the orchestrator will route
+    to construction.
+    On clean for all steps in a pass: the execution is complete — emit STEP_STATUS: success /
+    STEP_CONDITION: clean — the orchestrator will route to archive.
+    If any step emits STEP_STATUS: failure (env_error or blocked_needs_human), stop immediately
+    and route via on_failure.
+    If cycle_n exceeds max_cycle_reruns, escalate to user before starting another pass.
+    For optional steps, ask the user before invoking the stage agent.
+
+  policy:
+    max_step_retries: 3       # passed to the stage agent per step; overridable per step below
+    max_cycle_reruns: 3       # how many regression rerun passes before escalating to user
+
+  steps:
+    # ── Example step 1 ────────────────────────────────────────────────────────
+    # TODO: Replace 'example-step-1' with your actual step ID (e.g., unit-tests, build, lint).
+    # The step ID must match:
+    #   - the script:  .ai-native-config/agents-config/validation/validator/<step-id>/validate.sh
+    #   - validator context: .ai-native-config/agents-config/validation/validator/<step-id>/project-context.md
+    #   - fixer context:     .ai-native-config/agents-config/validation/fixer/<step-id>/project-context.md
+    - id: example-step-1
+      label: "Example Step 1 (TODO: rename)"
+      optional: false
+      # max_step_retries: 3   # inherits global default
+
+    # ── Example step 2 ────────────────────────────────────────────────────────
+    # TODO: Replace or remove this step.
+    - id: example-step-2
+      label: "Example Step 2 (TODO: rename)"
+      optional: false
+      max_step_retries: 2     # override: fewer fix attempts for this step
+
+    # ── Example optional step ─────────────────────────────────────────────────
+    # TODO: Replace or remove this step. Optional steps prompt the user before running.
+    # - id: example-optional-step
+    #   label: "Example Optional Step (TODO: rename)"
+    #   optional: true
+    #   max_step_retries: 2

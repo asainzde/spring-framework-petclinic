@@ -1,0 +1,27 @@
+# OpenTelemetry Java Agent Extensions Configuration
+# This enables method-level tracing for specific packages
+
+extensions:
+  # Trace all methods in petclinic packages
+  - type: trace_methods
+    method_list:
+      # Controllers
+      - "org.springframework.samples.petclinic.web.*.*"
+      
+      # Services
+      - "org.springframework.samples.petclinic.service.*.*"
+      
+      # Repositories (JPA, JDBC, Spring Data)
+      - "org.springframework.samples.petclinic.repository.jpa.*.*"
+      - "org.springframework.samples.petclinic.repository.jdbc.*.*"
+      - "org.springframework.samples.petclinic.repository.springdatajpa.*.*"
+      
+      # Model business logic
+      - "org.springframework.samples.petclinic.model.*.addVisit"
+      - "org.springframework.samples.petclinic.model.*.addPet"
+
+# Alternatively, trace everything (WARNING: High overhead!)
+# Uncomment for full method tracing:
+# trace_all_methods:
+#   packages:
+#     - "org.springframework.samples.petclinic"

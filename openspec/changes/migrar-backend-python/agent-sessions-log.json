@@ -1,0 +1,42 @@
+[
+  {
+    "workflow": "{env:AINATIVE_FRAMEWORK_DIR}/config/workflows/modernization/workflow.yaml",
+    "global_parameters": {
+      "change-name": "migrar-backend-python",
+      "description": "Migrar el backend a Python"
+    }
+  },
+  {
+    "session_id": "ses_14a7c6ee3ffeumB0vt2YsKjjw3",
+    "session_name": "Iniciar modernización",
+    "agent_name": "orchestrators/modernization",
+    "init_timestamp": "2026-06-11T07:09:19.080Z",
+    "end_timestamp": "2026-06-11T07:21:54.110Z",
+    "iteration_count": 1,
+    "status": "success",
+    "condition": null,
+    "reason": "Pipeline paused for OpenCode restart. Permission rules added to .opencode/opencode.json to allow subagent calls. Change 'migrar-backend-python' is set up on branch openspec/changes/migrar-backend-python."
+  },
+  {
+    "session_id": "ses_14a702b75ffedcx0LURR84qbnW",
+    "session_name": "Continuar la modernización",
+    "agent_name": "orchestrators/modernization",
+    "init_timestamp": "2026-06-11T07:22:42.751Z",
+    "end_timestamp": "2026-06-11T07:37:08.560Z",
+    "iteration_count": 1,
+    "status": null,
+    "condition": null,
+    "reason": null
+  },
+  {
+    "session_id": "ses_14a627971ffetQxRbD3E8uuWBj",
+    "session_name": "Continuando la modernización",
+    "agent_name": "orchestrators/modernization",
+    "init_timestamp": "2026-06-11T07:37:40.296Z",
+    "end_timestamp": "2026-06-11T09:35:52.175Z",
+    "iteration_count": 1,
+    "status": "success",
+    "condition": null,
+    "reason": null
+  }
+]

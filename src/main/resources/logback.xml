@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml>
+
+<configuration scan="true" scanPeriod="30 seconds">
+
+    <contextListener class="ch.qos.logback.classic.jul.LevelChangePropagator">
+        <resetJUL>true</resetJUL>
+    </contextListener>
+    
+    <appender name="console" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <!-- Enhanced pattern with timestamp, thread, level, logger and message -->
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- OpenTelemetry appender for log correlation with traces -->
+    <appender name="OpenTelemetry" class="io.opentelemetry.instrumentation.logback.appender.v1_0.OpenTelemetryAppender">
+        <captureExperimentalAttributes>true</captureExperimentalAttributes>
+        <captureKeyValuePairAttributes>true</captureKeyValuePairAttributes>
+    </appender>
+
+    <!-- Hibernate SQL logging with formatted output -->
+    <!-- Set SQL to DEBUG to see SQL statements, and bind to TRACE to see parameter values -->
+    <logger name="org.hibernate.SQL" level="info"/>
+    <logger name="org.hibernate.type.descriptor.sql.BasicBinder" level="info"/>
+    <logger name="org.hibernate.orm.jdbc.bind" level="info"/>
+    
+    <!-- Application logging -->
+    <logger name="org.springframework.samples.petclinic" level="info"/>
+    
+    <!-- Request logging - logs all HTTP requests and responses -->
+    <logger name="org.springframework.samples.petclinic.web.RequestLoggingFilter" level="info"/>
+    
+    <!-- Spring Framework core logging (reduce verbosity) -->
+    <logger name="org.springframework.web" level="info"/>
+    <logger name="org.springframework.transaction" level="info"/>
+
+    <root level="info">
+        <appender-ref ref="console"/>
+        <appender-ref ref="OpenTelemetry"/>
+    </root>
+</configuration>

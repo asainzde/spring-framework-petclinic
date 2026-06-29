@@ -1,0 +1,26 @@
+# Validation workflow for spring-framework-petclinic
+# Read by validation/orchestrator at startup.
+
+process_loop:
+  description: >
+    Invoke the stage agent once per step, in order. Each invocation is independent (stateless).
+    STEP_CONDITION values: clean | fixed | max_retries_exceeded.
+    On fixed: stop pass, increment cycle_n, rerun all steps except the fixed one.
+    On max_retries_exceeded: emit STEP_CONDITION: partial → route to construction.
+    On clean for all steps: emit STEP_CONDITION: clean → route to archive.
+    On env_error or blocked_needs_human: stop immediately via on_failure.
+    On cycle_n > max_cycle_reruns: escalate to user.
+
+  policy:
+    max_step_retries: 3
+    max_cycle_reruns: 3
+
+  steps:
+    - id: unit-tests
+      label: "Unit Tests (JUnit + Spring Test)"
+      optional: false
+
+    - id: e2e-tests
+      label: "End-to-end Tests (Playwright)"
+      optional: true
+      max_step_retries: 2

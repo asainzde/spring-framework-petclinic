@@ -1,0 +1,68 @@
+<%@ page session="false" trimDirectiveWhitespaces="true" %>
+<%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
+<%@ taglib prefix="petclinic" tagdir="/WEB-INF/tags" %>
+
+<petclinic:layout pageName="owners">
+    <jsp:attribute name="customScript">
+        <link rel="stylesheet" href="/webjars/flatpickr/4.6.13/dist/flatpickr.min.css">
+        <script src="/webjars/flatpickr/4.6.13/dist/flatpickr.js"></script>
+        <script>
+            flatpickr("#birthDate", {});
+        </script>
+    </jsp:attribute>
+    <jsp:body>
+        <h2>
+            <c:if test="${pet['new']}">New </c:if> Pet
+        </h2>
+        <form:form modelAttribute="pet"
+                   class="form-horizontal"
+                   enctype="multipart/form-data">
+            <input type="hidden" name="id" value="${pet.id}"/>
+            <div class="form-group has-feedback">
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Owner</label>
+                    <div class="col-sm-10">
+                        <c:out value="${pet.owner.firstName} ${pet.owner.lastName}"/>
+                    </div>
+                </div>
+                <petclinic:inputField label="Name" name="name"/>
+                <petclinic:inputField label="Birth Date" name="birthDate"/>
+                <div class="control-group">
+                    <petclinic:selectField name="type" label="Type " names="${types}" size="5"/>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-2 control-label">Photo</label>
+                    <div class="col-sm-10">
+                        <c:if test="${not pet['new'] and pet.photo != null}">
+                            <div style="margin-bottom: 8px;">
+                                <img src="/owners/${pet.owner.id}/pets/${pet.id}/photo"
+                                     alt="Current photo" style="max-height: 100px; max-width: 150px; border: 1px solid #ccc;"/>
+                            </div>
+                            <div style="margin-bottom: 8px;">
+                                <label>
+                                    <input type="checkbox" name="removePhoto" value="true"/> Remove current photo
+                                </label>
+                            </div>
+                        </c:if>
+                        <input type="file" name="photo" accept="image/jpeg,image/png" class="form-control"/>
+                        <form:errors path="photo" cssClass="help-block" element="span"/>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="col-sm-offset-2 col-sm-10">
+                    <c:choose>
+                        <c:when test="${pet['new']}">
+                            <button class="btn btn-primary" type="submit">Add Pet</button>
+                        </c:when>
+                        <c:otherwise>
+                            <button class="btn btn-primary" type="submit">Update Pet</button>
+                        </c:otherwise>
+                    </c:choose>
+                </div>
+            </div>
+        </form:form>
+    </jsp:body>
+</petclinic:layout>

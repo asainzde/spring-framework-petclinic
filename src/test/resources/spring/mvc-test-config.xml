@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns="http://www.springframework.org/schema/beans"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+        http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context
+        http://www.springframework.org/schema/context/spring-context.xsd">
+
+    <!-- Import tools configuration that defines PrometheusMeterRegistry -->
+    <import resource="classpath:spring/tools-config.xml"/>
+
+    <bean id="clinicService" class="org.springframework.aop.framework.ProxyFactoryBean">
+        <property name="target">
+            <bean class="org.mockito.Mockito" factory-method="mock">
+                <constructor-arg type="java.lang.Class"  value="org.springframework.samples.petclinic.service.ClinicService" />
+            </bean>
+        </property>
+        <property name="proxyInterfaces" value="org.springframework.samples.petclinic.service.ClinicService"/>
+    </bean>
+
+    <!-- DataSource mock: StatsController requires a DataSource in its constructor,
+         but the web test context does not load datasource-config.xml.
+         This mock satisfies the dependency without requiring a real database. -->
+    <bean id="dataSource" class="org.springframework.aop.framework.ProxyFactoryBean">
+        <property name="target">
+            <bean class="org.mockito.Mockito" factory-method="mock">
+                <constructor-arg type="java.lang.Class" value="javax.sql.DataSource" />
+            </bean>
+        </property>
+        <property name="proxyInterfaces" value="javax.sql.DataSource"/>
+    </bean>
+
+    <!-- SimpleMappingExceptionResolver for CrashControllerTests: The test class autowires
+         this bean and passes it to MockMvcBuilders.standaloneSetup().setHandlerExceptionResolvers().
+         Maps all java.lang.Exception to the "exception" view with the exception model attribute. -->
+    <bean id="simpleMappingExceptionResolver" class="org.springframework.web.servlet.handler.SimpleMappingExceptionResolver">
+        <property name="exceptionMappings">
+            <props>
+                <prop key="java.lang.Exception">exception</prop>
+            </props>
+        </property>
+        <property name="exceptionAttribute" value="exception"/>
+    </bean>
+
+</beans>
