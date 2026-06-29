@@ -44,5 +44,18 @@
     "status": "success",
     "condition": null,
     "reason": null
+  },
+  {
+    "session_id": "ses_0ebf0ccf4ffeDP2n0yYEKvjAgg",
+    "stage": "Invoke pr-publisher agent (@pr-publisher subagent)",
+    "session_title": "Invoke pr-publisher agent (@pr-publisher subagent)",
+    "agent_name": "pr-publisher",
+    "init_timestamp": "2026-06-29T15:46:08.283Z",
+    "end_timestamp": "2026-06-29T15:46:20.875Z",
+    "iteration_count": 1,
+    "finish_reason": "stop",
+    "status": "failure",
+    "condition": "missing_project_context",
+    "reason": "The project context file .ai-native-config/agents-config/pr-publisher/project-context.md does not exist; the PR publisher agent requires pr_create_command and pr_check_command to be defined."
   }
 ]

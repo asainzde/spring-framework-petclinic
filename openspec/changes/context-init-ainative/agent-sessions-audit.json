@@ -164,91 +164,37 @@
   {
     "schema_version": 2,
     "session": {
-      "id": "ses_0ec021244ffeszw1PkzPTVj1JH",
-      "parent_id": "ses_0ec02c339ffedi9TG8eM1FvJDe"
+      "id": "ses_0ebf39c75ffeKFW5LjfdDX6raW",
+      "parent_id": null
     },
-    "stage": "2026-06-29 17:27:29 - chore(pr): open pull request for context-init-ainative",
-    "session_title": "2026-06-29 17:27:29 - chore(pr): open pull request for context-init-ainative",
-    "agent_name": "pr-publisher",
-    "init_timestamp": "2026-06-29T15:27:16.466Z",
-    "end_timestamp": "2026-06-29T15:29:26.279Z",
+    "stage": "Continuar cambio context-init-ainative",
+    "session_title": "Continuar cambio context-init-ainative",
+    "agent_name": "system/local-orchestrator",
+    "init_timestamp": "2026-06-29T15:43:04.099Z",
+    "end_timestamp": "2026-06-29T15:44:35.788Z",
     "iteration_count": 1,
     "finish_reason": "stop",
-    "status": "failure",
-    "condition": "pr_creation_failed",
-    "reason": "gh CLI is not authenticated to GitHub; no GH_TOKEN or GITHUB_TOKEN env var is available, and no prior gh auth login has been performed.",
-    "model": "opencode/deepseek-v4-flash-free",
-    "tokens": {
-      "input": 18605,
-      "output": 3629,
-      "reasoning": 4018,
-      "cache": {
-        "read": 422912,
-        "write": 0
-      }
-    },
-    "cost": 0,
-    "cumulative_per_session": {
-      "tokens": {
-        "input": 18605,
-        "output": 3629,
-        "reasoning": 4018,
-        "cache": {
-          "read": 422912,
-          "write": 0
-        }
-      },
-      "cost": 0
-    },
-    "cumulative_total": {
-      "tokens": {
-        "input": 93229,
-        "output": 18446,
-        "reasoning": 10220,
-        "cache": {
-          "read": 1974272,
-          "write": 0
-        }
-      },
-      "cost": 0
-    },
-    "tool_call_count": 28,
-    "message_count": 28
-  },
-  {
-    "schema_version": 2,
-    "session": {
-      "id": "ses_0ebff61f8ffeBcCWnso0fwyx0q",
-      "parent_id": "ses_0ec02c339ffedi9TG8eM1FvJDe"
-    },
-    "stage": "2026-06-29 17:30:19 - docs(archive): archive change context-init-ainative",
-    "session_title": "2026-06-29 17:30:19 - docs(archive): archive change context-init-ainative",
-    "agent_name": "archivist",
-    "init_timestamp": "2026-06-29T15:30:12.627Z",
-    "end_timestamp": "2026-06-29T15:30:36.712Z",
-    "iteration_count": 1,
-    "finish_reason": "stop",
-    "status": "success",
+    "status": null,
     "condition": null,
     "reason": null,
     "model": "opencode/deepseek-v4-flash-free",
     "tokens": {
-      "input": 14990,
-      "output": 721,
-      "reasoning": 419,
+      "input": 23932,
+      "output": 1859,
+      "reasoning": 2594,
       "cache": {
-        "read": 86144,
+        "read": 202240,
         "write": 0
       }
     },
     "cost": 0,
     "cumulative_per_session": {
       "tokens": {
-        "input": 14990,
-        "output": 721,
-        "reasoning": 419,
+        "input": 23932,
+        "output": 1859,
+        "reasoning": 2594,
         "cache": {
-          "read": 86144,
+          "read": 202240,
           "write": 0
         }
       },
@@ -256,17 +202,71 @@
     },
     "cumulative_total": {
       "tokens": {
-        "input": 108219,
-        "output": 19167,
-        "reasoning": 10639,
+        "input": 98556,
+        "output": 16676,
+        "reasoning": 8796,
         "cache": {
-          "read": 2060416,
+          "read": 1753600,
           "write": 0
         }
       },
       "cost": 0
     },
-    "tool_call_count": 7,
-    "message_count": 8
+    "tool_call_count": 11,
+    "message_count": 12
+  },
+  {
+    "schema_version": 2,
+    "session": {
+      "id": "ses_0ebf0ccf4ffeDP2n0yYEKvjAgg",
+      "parent_id": "ses_0ebf39c75ffeKFW5LjfdDX6raW"
+    },
+    "stage": "Invoke pr-publisher agent (@pr-publisher subagent)",
+    "session_title": "Invoke pr-publisher agent (@pr-publisher subagent)",
+    "agent_name": "pr-publisher",
+    "init_timestamp": "2026-06-29T15:46:08.283Z",
+    "end_timestamp": "2026-06-29T15:46:20.875Z",
+    "iteration_count": 1,
+    "finish_reason": "stop",
+    "status": "failure",
+    "condition": "missing_project_context",
+    "reason": "The project context file .ai-native-config/agents-config/pr-publisher/project-context.md does not exist; the PR publisher agent requires pr_create_command and pr_check_command to be defined.",
+    "model": "opencode/deepseek-v4-flash-free",
+    "tokens": {
+      "input": 11205,
+      "output": 466,
+      "reasoning": 163,
+      "cache": {
+        "read": 33792,
+        "write": 0
+      }
+    },
+    "cost": 0,
+    "cumulative_per_session": {
+      "tokens": {
+        "input": 11205,
+        "output": 466,
+        "reasoning": 163,
+        "cache": {
+          "read": 33792,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    "cumulative_total": {
+      "tokens": {
+        "input": 109761,
+        "output": 17142,
+        "reasoning": 8959,
+        "cache": {
+          "read": 1787392,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    "tool_call_count": 4,
+    "message_count": 5
   }
 ]
