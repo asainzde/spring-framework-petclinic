@@ -52,5 +52,59 @@
     },
     "tool_call_count": 26,
     "message_count": 20
+  },
+  {
+    "schema_version": 2,
+    "session": {
+      "id": "ses_0ebeceeddffe0S3jPDkKQPXXck",
+      "parent_id": "ses_0ebef0067ffesCblSxjcjDS8Pd"
+    },
+    "stage": "Generate archivist context (@context-generator/agents-context subagent)",
+    "session_title": "Generate archivist context (@context-generator/agents-context subagent)",
+    "agent_name": "context-generator/agents-context",
+    "init_timestamp": "2026-06-29T15:50:21.754Z",
+    "end_timestamp": "2026-06-29T15:52:00.829Z",
+    "iteration_count": 1,
+    "finish_reason": "stop",
+    "status": "success",
+    "condition": null,
+    "reason": "Context generated for archivist agent in fresh project setup (no ai-docs existed yet). User's VCS platform (GitHub) was incorporated.",
+    "model": "opencode/deepseek-v4-flash-free",
+    "tokens": {
+      "input": 25953,
+      "output": 4484,
+      "reasoning": 1963,
+      "cache": {
+        "read": 497408,
+        "write": 0
+      }
+    },
+    "cost": 0,
+    "cumulative_per_session": {
+      "tokens": {
+        "input": 25953,
+        "output": 4484,
+        "reasoning": 1963,
+        "cache": {
+          "read": 497408,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    "cumulative_total": {
+      "tokens": {
+        "input": 44606,
+        "output": 7740,
+        "reasoning": 3882,
+        "cache": {
+          "read": 801280,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    "tool_call_count": 37,
+    "message_count": 25
   }
 ]

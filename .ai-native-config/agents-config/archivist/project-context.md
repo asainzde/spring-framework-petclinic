@@ -1,118 +1,65 @@
-# Archivist Context — spring-framework-petclinic
+# Project Context: spring-framework-petclinic (Archivist Agent)
 
-> **Project**: Spring PetClinic (Spring Framework 7.0.x, XML-configured, JSP views)
-> **Version control**: GitHub
-> **Main branch**: `main`
+## Project Identification
 
----
+| Property | Value |
+|---|---|
+| **Project name** | spring-framework-petclinic |
+| **Version control platform** | GitHub |
+| **Repository** | `spring-framework-petclinic` |
+| **Framework** | Spring Framework 7.0.x (Plain XML config, NOT Spring Boot) |
 
-## 1. Directory Structure & Paths
+## Openspec Directory Structure
 
-| Path | Description |
-|------|-------------|
-| `openspec/changes/` | Active changes directory |
-| `openspec/changes/archive/` | Archive destination path (flat directory, `YYYY-MM-DD-<name>` pattern) |
-| `openspec/schemas/` | Symlink to `{env:AINATIVE_FRAMEWORK_DIR}/openspec/schemas/` — schema definitions |
-| `openspec/changes/<name>/specs/` | Delta specs location within a change |
-| `openspec/specs/` | Main specs directory (not yet created for this project — no specs exist yet) |
+| Path | Purpose |
+|---|---|
+| `openspec/changes/` | Active changes directory — contains all in-progress changes |
+| `openspec/changes/archive/` | Archive destination for completed/closed changes |
+| `openspec/specs/` | Main specifications directory (may not exist until first spec is created) |
+| `openspec/changes/<name>/specs/` | Delta specs location within a specific change |
+| `openspec/changes/<name>/tasks.md` | Task tracking file (Markdown checkboxes) |
+| `openspec/schemas/` | Schema definitions (maintained in framework, not in project) |
 
-> **Note**: No `openspec/specs/` directory currently exists in this project. This is expected during initial AINative context setup. When delta specs are synced, they will write here.
+## Schema Types Used in This Project
 
----
+| Schema | Description |
+|---|---|
+| `init` | Context initialization — project context documents |
+| `context-generator` | Agent context generation setup |
+| `maintenance` | Standard change workflow (functional reqs → specs → design → tasks → validation) |
+| `modernization` | Migration/modernization changes |
+| `discovery` | Project discovery and analysis |
 
-## 2. Available Schemas
+Default schema: `maintenance`
 
-The following schemas are registered at `openspec/schemas/` (symlinked from the framework):
+## Archive Naming & Organization
 
-| Schema | Path | Used by |
-|--------|------|---------|
-| `context-generator` | `openspec/schemas/context-generator/schema.yaml` | `context-init-ainative` change |
-| `maintenance` | `openspec/schemas/maintenance/schema.yaml` | General project evolution |
-| `modernization` | `openspec/schemas/modernization/schema.yaml` | `migrar-backend-python` change |
-| `discovery` | `openspec/schemas/discovery/` | Initial discovery workflows |
-| `init` | `openspec/schemas/init/` | Framework initialization |
+- **Pattern**: `YYYY-MM-DD-<change-name>`
+- **Date format**: Local date in `YYYY-MM-DD` format (e.g., `2026-06-29-add-user-auth`)
+- **Structure**: Flat directory under `openspec/changes/archive/`
+- No subdirectories or nesting within archive — all archived changes are siblings
 
-### Active Changes
+## Completion Criteria
 
-| Change | Schema | Created | Has Specs? |
-|--------|--------|---------|------------|
-| `context-init-ainative` | `context-generator` | 2026-06-29 | No |
-| `migrar-backend-python` | `cbn-modernization-driven` | — | No |
+| Aspect | Requirement |
+|---|---|
+| **Artifact completion** | All artifacts must have `status: "done"` in `openspec status --json` output |
+| **Task completion** | All tasks must be checked (`- [x]`) in the tasks file |
+| **Incomplete handling** | Warn user but allow archiving with explicit user confirmation |
 
----
+## Specification Sync Rules
 
-## 3. Spec Sync Rules
+- **Delta spec location**: `openspec/changes/<name>/specs/<capability>/spec.md`
+- **Main spec location**: `openspec/specs/<capability>/spec.md`
+- A capability is a functional module or bounded context of the application
+- Sync applies ADDED/MODIFIED/REMOVED/RENAMED requirement changes
+- When delta specs exist, sync is automatic (no user prompt)
 
-| Aspect | Description |
-|--------|-------------|
-| **Delta spec location** | `openspec/changes/<name>/specs/<capability>/spec.md` |
-| **Main spec location** | `openspec/schemas/<schema>/specs/` |
-| **Capability definition** | A functional module or bounded context of the application |
-| **Sync behavior** | Delta specs are compared with the main schema templates |
-| **Current state** | No specs exist yet — this project has not synced any specs. The first specs will be created when changes with specs content are archived. |
+## Project-Specific Notes for Archiving
 
----
-
-## 4. Artifact Completion Criteria
-
-| Aspect | Description |
-|--------|-------------|
-| **Valid artifact statuses** | `proposal`, `specs`, `design`, `tasks`, `test-plan`, `validation-results`, `done` |
-| **Completion check** | All artifacts must have `status: "done"` in `openspec status --json` output |
-| **Incomplete handling** | Display warning with list of incomplete artifacts; prompt user for confirmation; proceed if user agrees |
-
-### Schema-Specific Artifacts
-
-#### context-generator schema
-| Artifact ID | Generates | Description |
-|-------------|-----------|-------------|
-| `setup-process` | `setup-report.md` | Report about the configuration of the process |
-| `finish-report` | `finish-report.md` | Final report of the process |
-
-#### maintenance schema
-Refer to `openspec/schemas/maintenance/schema.yaml` for full artifact list.
-
----
-
-## 5. Task Tracking
-
-| Aspect | Description |
-|--------|-------------|
-| **Syntax** | Markdown checkboxes: `- [ ]` (incomplete), `- [x]` (complete) |
-| **Tasks file** | Located at path from `openspec status --json` output |
-| **Incomplete handling** | Display warning with count of incomplete tasks; prompt user for confirmation; proceed if user agrees |
-| **No tasks file** | Proceed without warning |
-
----
-
-## 6. Archive Naming & Organization
-
-| Aspect | Convention |
-|--------|------------|
-| **Naming pattern** | `YYYY-MM-DD-<name>` |
-| **Date format** | Local date in `YYYY-MM-DD` format |
-| **Archive structure** | Flat directory under `openspec/changes/archive/` |
-| **Archive location** | `openspec/changes/archive/YYYY-MM-DD-<name>/` |
-| **No project-specific overrides** | Default convention applies |
-
----
-
-## 7. CLI Tool & Commands
-
-| Command | Purpose |
-|---------|---------|
-| `openspec list --json` | List all active changes |
-| `openspec status --change "<name>" --json` | Check change status (artifacts, schema, tasks) |
-
-> The `openspec` CLI tool manages the full change lifecycle. All git operations (staging, committing, moving) are delegated to the orchestrator plugin — the archivist agent never runs git commands.
-
----
-
-## 8. Guardrails for This Agent
-
-- **No git operations** — all git operations (staging, committing, moving) are delegated to the plugin
-- **No directory moves** — moving the change directory to archive is handled exclusively by the plugin
-- **Inform and confirm** — do not block on warnings; inform the user, ask for confirmation, then proceed
-- **Spec sync via Task** — use the Task tool to invoke `openspec-sync-specs`; do not attempt spec sync manually
-- **Always show combined summary** before syncing delta specs, if they exist
-- **Version control platform**: GitHub — PRs, issues, and all GitHub features are available
+1. This project uses **context-generator** schema for agent context initialization changes (like this one).
+2. The `AGENTS.md` file at project root contains load-bearing guidance about the project's tech stack (Spring Framework 7.0.x with XML config, JSP views, Jetty, etc.) — refer to it for project context.
+3. No archived changes exist yet — `openspec/changes/archive/` is empty at project initialization.
+4. No main specs (`openspec/specs/`) exist yet — this is the initial project setup.
+5. The archivist agent NEVER performs git operations (staging, committing, pushing) — those are delegated to the plugin.
+6. The archivist agent NEVER moves, renames, or deletes the change directory — that is the plugin's responsibility.

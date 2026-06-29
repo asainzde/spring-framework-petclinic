@@ -895,13 +895,73 @@ Now I'll invoke the **pr-publisher** sub-agent first as per the loop order [pr-p
 
 #### Tool: task
 
-_Status: running_
-
 ```json
 {
   "description": "Generate pr-publisher context",
   "subagent_type": "context-generator/agents-context",
   "prompt": "Execute the context-generation subagent for the following agent.\n\n**Agent**: pr-publisher\n**Change name**: context-init-ainative"
+}
+```
+
+```
+<task id="ses_0ebee195affeWaRL702X1Nm7kP" state="completed">
+<task_result>
+## Execution Summary
+
+Here is a summary of the context generation for the **pr-publisher** agent:
+
+| Step | Status |
+|---|---|
+| **Step 1** — Validate agent `pr-publisher` | ✅ Agent found at `/home/alex/ainative-framework-bootstrap-framework/.opencode/agents/pr-publisher.md` |
+| **Step 2** — Get user responses | ✅ User confirmed platform: **GitHub** |
+| **Step 3** — Gather documents | ✅ Agent definition read; setup instructions read; no project-specific `ai-docs/` documents found |
+| **Step 4** — Analyze specifications | ✅ Agent needs `pr_create_command`, `pr_check_command`, `base_branch` — all mapped to GitHub CLI (`gh`) |
+| **Step 5** — Generate/update context | ✅ `project-context.md` updated with GitHub-specific commands, `--json url --jq '.[].url'` for check, and `base_branch: main` |
+| **Step 6** — Stage resources | ✅ `.ai-native-config/` staged |
+
+### Generated context file
+
+**`.ai-native-config/agents-config/pr-publisher/project-context.md`** contains:
+- **pr_check_command**: `gh pr list --head "{head}" --state open --json url --jq '.[].url'`
+- **pr_create_command**: `gh pr create --base "{base}" --head "{head}" --title "{title}" --body "{body}"`
+- **base_branch**: `main`
+- Additional context: Platform (GitHub), repository name, CLI tool info
+
+The agent context is complete and ready for the pr-publisher agent to use.
+
+```
+STEP_STATUS: success
+STEP_REASON: context-init-ainative change — pr-publisher project-context.md updated with GitHub platform configuration from user response (Q1: GitHub)
+```
+</task_result>
+</task>
+```
+
+_(Step finished: tool-calls)_
+
+---
+
+### 16. Assistant — 2026-06-29T15:50:18.990Z
+
+_(Step started)_
+
+#### Reasoning
+
+```
+The pr-publisher agent context generation was successful. Now I need to invoke the archivist sub-agent.
+```
+
+pr-publisher completado exitosamente. Ahora invoco el agente **archivist**.
+
+#### Tool: task
+
+_Status: running_
+
+```json
+{
+  "description": "Generate archivist context",
+  "subagent_type": "context-generator/agents-context",
+  "prompt": "Execute the context-generation subagent for the following agent.\n\n**Agent**: archivist\n**Change name**: context-init-ainative"
 }
 ```
 
