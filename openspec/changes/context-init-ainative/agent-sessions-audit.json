@@ -106,5 +106,59 @@
     },
     "tool_call_count": 37,
     "message_count": 25
+  },
+  {
+    "schema_version": 2,
+    "session": {
+      "id": "ses_0ebef0067ffesCblSxjcjDS8Pd",
+      "parent_id": null
+    },
+    "stage": "Iniciar proceso",
+    "session_title": "Iniciar proceso",
+    "agent_name": "orchestrators/context-init-ainative",
+    "init_timestamp": "2026-06-29T15:48:06.210Z",
+    "end_timestamp": "2026-06-29T15:53:34.374Z",
+    "iteration_count": 1,
+    "finish_reason": "stop",
+    "status": "success",
+    "condition": null,
+    "reason": null,
+    "model": "opencode/deepseek-v4-flash-free",
+    "tokens": {
+      "input": 27071,
+      "output": 6163,
+      "reasoning": 2132,
+      "cache": {
+        "read": 968832,
+        "write": 0
+      }
+    },
+    "cost": 0,
+    "cumulative_per_session": {
+      "tokens": {
+        "input": 27071,
+        "output": 6163,
+        "reasoning": 2132,
+        "cache": {
+          "read": 968832,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    "cumulative_total": {
+      "tokens": {
+        "input": 71677,
+        "output": 13903,
+        "reasoning": 6014,
+        "cache": {
+          "read": 1770112,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    "tool_call_count": 40,
+    "message_count": 41
   }
 ]
