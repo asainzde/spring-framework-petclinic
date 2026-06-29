@@ -582,13 +582,275 @@ Interpolando el placeholder `{change_name}` → `context-init-ainative`. Mensaje
 
 #### Tool: task
 
-_Status: running_
-
 ```json
 {
   "description": "Execute PR publisher stage",
   "subagent_type": "pr-publisher",
   "prompt": "Execute the PR publishing workflow for the following change.\n\n**Change name**: context-init-ainative"
+}
+```
+
+```
+<task id="ses_0ec021244ffeszw1PkzPTVj1JH" state="completed">
+<task_result>
+The `gh` CLI is not authenticated to GitHub, and no `GH_TOKEN` or `GITHUB_TOKEN` environment variable is available on this machine. The PR could not be created.
+
+---
+
+## Output Summary
+
+| Item | Value |
+|---|---|
+| **Change name** | `context-init-ainative` |
+| **PR/MR status** | **Creation failed** |
+| **Title** | `Initial setup of version control platform context for GitHub operations` |
+| **Body** | Summary + Validation: Passed — All agents processed successfully |
+
+The PR could not be created because the `gh` CLI (required by the project context) is not authenticated. The project context specifies GitHub as the platform and `gh` as the CLI tool, but no GitHub credentials (token or login) are available in this environment.
+
+**What's needed**: A `GH_TOKEN` environment variable set to a valid GitHub personal access token with `repo` scope, or running `gh auth login` interactively.
+
+---
+
+```
+STEP_STATUS: failure
+STEP_CONDITION: pr_creation_failed
+STEP_REASON: gh CLI is not authenticated to GitHub; no GH_TOKEN or GITHUB_TOKEN env var is available, and no prior gh auth login has been performed.
+```
+</task_result>
+</task>
+```
+
+_(Step finished: tool-calls)_
+
+---
+
+### 10. Assistant — 2026-06-29T15:29:26.821Z
+
+_(Step started)_
+
+#### Reasoning
+
+```
+The `pr-publisher` agent returned:
+- `STEP_STATUS: failure`
+- `STEP_CONDITION: pr_creation_failed`
+- `STEP_REASON: gh CLI is not authenticated to GitHub; no GH_TOKEN or GITHUB_TOKEN env var is available`
+
+Looking at the workflow YAML routing for `pr-publish` stage's `on_failure`:
+```yaml
+on_failure:
+  - condition: pr_creation_failed
+    goto: user
+    notify: "PR/MR creation failed. Human intervention required."
+  - condition: missing_project_context
+    goto: user
+    notify: "PR publisher project context is not configured. Set up pr_create_command and re-run."
+  - default:
+    goto: user
+```
+
+The condition `pr_creation_failed` matches, so the routing is `goto: user`.
+
+I need to surface the escalation message and use the `question` tool to present options.
+
+The escalation message template is:
+```
+The pipeline has reached a decision point that requires your input.
+
+Stage:        {stage}
+Reason:       {reason}
+
+Please choose how to proceed:
+{options}
+```
+
+Interpolating:
+- `{stage}` → `pr-publish`
+- `{reason}` → `PR/MR creation failed. Human intervention required.`
+
+The notify message says: "PR/MR creation failed. Human intervention required."
+
+I should present options to the user. The options from the system prompt include:
+- retry a suggested stage
+- abort
+- override
+
+Let me ask the user how they want to proceed.
+```
+
+El agente `pr-publisher` ha fallado con condición `pr_creation_failed`:
+
+> **Motivo**: gh CLI no está autenticado en GitHub. No se encontró `GH_TOKEN` ni `GITHUB_TOKEN`, y no se ha ejecutado `gh auth login`.
+
+Según el enrutamiento del workflow, esto requiere intervención humana.
+
+#### Tool: question
+
+```json
+{
+  "questions": [
+    {
+      "question": "The pipeline has reached a decision point that requires your input.\n\nStage:        pr-publish\nReason:       PR/MR creation failed. Human intervention required.\n\nPlease choose how to proceed:",
+      "header": "Intervención requerida",
+      "options": [
+        {
+          "label": "Retry pr-publish",
+          "description": "Set up GitHub authentication and retry the PR publisher stage"
+        },
+        {
+          "label": "Skip & continue to archive",
+          "description": "Skip PR creation and continue to the archive stage"
+        },
+        {
+          "label": "Abort pipeline",
+          "description": "Stop the pipeline entirely"
+        }
+      ]
+    }
+  ]
+}
+```
+
+```
+User has answered your questions: "The pipeline has reached a decision point that requires your input.
+
+Stage:        pr-publish
+Reason:       PR/MR creation failed. Human intervention required.
+
+Please choose how to proceed:"="Skip & continue to archive". You can now continue with the user's answers in mind.
+```
+
+_(Step finished: tool-calls)_
+
+---
+
+### 11. Assistant — 2026-06-29T15:30:05.978Z
+
+_(Step started)_
+
+#### Reasoning
+
+```
+The user chose "Skip & continue to archive". So I need to skip the PR creation and proceed to the `archive` stage.
+
+Let me update the todo and proceed.
+
+Stage `archive`:
+- id: archive
+- agent: archivist
+- prompt: "{env:AINATIVE_FRAMEWORK_DIR}/config/agents/archivist/input-prompt.md"
+- session: stateless
+- optional: false
+- on_success: goto done
+- on_failure: various conditions
+
+Let me read the archivist prompt file.
+```
+
+Omitiendo PR creation. Continuando a la etapa **`archive`**.
+
+#### Tool: todowrite
+
+```json
+{
+  "todos": [
+    {
+      "priority": "high",
+      "content": "Ejecutar etapa pr-publish (PR publisher)",
+      "status": "completed"
+    },
+    {
+      "priority": "high",
+      "content": "Ejecutar etapa archive (archivist)",
+      "status": "in_progress"
+    },
+    {
+      "priority": "medium",
+      "content": "Completar pipeline context-init-ainative",
+      "status": "pending"
+    }
+  ]
+}
+```
+
+```
+[
+  {
+    "content": "Ejecutar etapa pr-publish (PR publisher)",
+    "status": "completed",
+    "priority": "high"
+  },
+  {
+    "content": "Ejecutar etapa archive (archivist)",
+    "status": "in_progress",
+    "priority": "high"
+  },
+  {
+    "content": "Completar pipeline context-init-ainative",
+    "status": "pending",
+    "priority": "medium"
+  }
+]
+```
+
+#### Tool: read
+
+```json
+{
+  "filePath": "/home/alex/ainative-framework-bootstrap-framework/config/agents/archivist/input-prompt.md"
+}
+```
+
+```
+<path>/home/alex/ainative-framework-bootstrap-framework/config/agents/archivist/input-prompt.md</path>
+<type>file</type>
+<content>
+1: <!--
+2:   Template for the archivist subagent.
+3: 
+4:   Required variables to interpolate before sending:
+5:     {change_name}  — kebab-case name of the change (e.g., "add-user-auth")
+6:                      If unknown, pass empty string and the agent will resolve it.
+7: 
+8:   How to use:
+9:     1. Replace all {placeholder} tokens with runtime values.
+10:     2. Send the resulting text as the first user message to the agent.
+11: -->
+12: 
+13: Execute the archive workflow for the following change.
+14: 
+15: **Change name**: {change_name}
+
+(End of file - total 15 lines)
+</content>
+```
+
+_(Step finished: tool-calls)_
+
+---
+
+### 12. Assistant — 2026-06-29T15:30:10.055Z
+
+_(Step started)_
+
+#### Reasoning
+
+```
+The archivist prompt also has `{change_name}` placeholder. Interpolating with `context-init-ainative`. Let me invoke the archivist agent.
+```
+
+Interpolando `{change_name}` → `context-init-ainative`. Invocando al agente `archivist`:
+
+#### Tool: task
+
+_Status: running_
+
+```json
+{
+  "description": "Execute archive stage",
+  "subagent_type": "archivist",
+  "prompt": "Execute the archive workflow for the following change.\n\n**Change name**: context-init-ainative"
 }
 ```
 

@@ -31,5 +31,18 @@
     "status": "failure",
     "condition": "pr_creation_failed",
     "reason": "gh CLI is not authenticated to GitHub; no GH_TOKEN or GITHUB_TOKEN env var is available, and no prior gh auth login has been performed."
+  },
+  {
+    "session_id": "ses_0ebff61f8ffeBcCWnso0fwyx0q",
+    "stage": "2026-06-29 17:30:19 - docs(archive): archive change context-init-ainative",
+    "session_title": "2026-06-29 17:30:19 - docs(archive): archive change context-init-ainative",
+    "agent_name": "archivist",
+    "init_timestamp": "2026-06-29T15:30:12.627Z",
+    "end_timestamp": "2026-06-29T15:30:36.712Z",
+    "iteration_count": 1,
+    "finish_reason": "stop",
+    "status": "success",
+    "condition": null,
+    "reason": null
   }
 ]

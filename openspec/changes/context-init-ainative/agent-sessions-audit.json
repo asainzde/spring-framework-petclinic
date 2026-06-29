@@ -214,5 +214,59 @@
     },
     "tool_call_count": 28,
     "message_count": 28
+  },
+  {
+    "schema_version": 2,
+    "session": {
+      "id": "ses_0ebff61f8ffeBcCWnso0fwyx0q",
+      "parent_id": "ses_0ec02c339ffedi9TG8eM1FvJDe"
+    },
+    "stage": "2026-06-29 17:30:19 - docs(archive): archive change context-init-ainative",
+    "session_title": "2026-06-29 17:30:19 - docs(archive): archive change context-init-ainative",
+    "agent_name": "archivist",
+    "init_timestamp": "2026-06-29T15:30:12.627Z",
+    "end_timestamp": "2026-06-29T15:30:36.712Z",
+    "iteration_count": 1,
+    "finish_reason": "stop",
+    "status": "success",
+    "condition": null,
+    "reason": null,
+    "model": "opencode/deepseek-v4-flash-free",
+    "tokens": {
+      "input": 14990,
+      "output": 721,
+      "reasoning": 419,
+      "cache": {
+        "read": 86144,
+        "write": 0
+      }
+    },
+    "cost": 0,
+    "cumulative_per_session": {
+      "tokens": {
+        "input": 14990,
+        "output": 721,
+        "reasoning": 419,
+        "cache": {
+          "read": 86144,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    "cumulative_total": {
+      "tokens": {
+        "input": 108219,
+        "output": 19167,
+        "reasoning": 10639,
+        "cache": {
+          "read": 2060416,
+          "write": 0
+        }
+      },
+      "cost": 0
+    },
+    "tool_call_count": 7,
+    "message_count": 8
   }
 ]
