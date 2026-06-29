@@ -1,7 +1,7 @@
 ## Setup AINative-Framework Project Context
 
 **Change name:** context-init-ainative
-**Creation date:** 2026-06-29 12:43
+**Creation date:** 2026-06-29
 
 ### Process setup
 
@@ -11,5 +11,5 @@
 
 #### Agent's project context to be generated
 
-- pr-publisher
-- archivist
+- **pr-publisher**
+- **archivist**

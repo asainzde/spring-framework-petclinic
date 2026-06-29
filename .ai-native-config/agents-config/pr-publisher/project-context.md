@@ -1,17 +1,17 @@
-# pr-publisher — Project Context
+# PR Publisher — Project Context
 
 ## Platform Details
 
-GitHub version control platform using the `gh` (GitHub CLI) tool.
+GitHub version control platform using the `gh` (GitHub CLI) tool for pull request management.
 
 ## Platform Commands
 
-**`pr_check_command`**
+**pr_check_command**
 ```bash
 gh pr list --head "{head}" --state open --json url --jq '.[].url'
 ```
 
-**`pr_create_command`**
+**pr_create_command**
 ```bash
 gh pr create \
   --base "{base}" \
@@ -20,13 +20,11 @@ gh pr create \
   --body "{body}"
 ```
 
-## Configuration
-
-**`base_branch`**: `main`
+**base_branch**: `main`
 
 ## Additional Context
 
 - **Platform**: GitHub
 - **Repository**: `spring-petclinic/spring-framework-petclinic`
 - **CLI tool**: `gh` (GitHub CLI)
-- **Project branch**: `openspec/changes/context-init-ainative`
+- **Authentication**: Token-based (via `gh auth` or `GITHUB_TOKEN` environment variable)
